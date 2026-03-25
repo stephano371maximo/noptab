@@ -1,0 +1,199 @@
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 700px at 20% 0%, rgba(210, 40, 30, 0.12), transparent 56%),
+    radial-gradient(1000px 800px at 80% 100%, rgba(255, 174, 58, 0.08), transparent 60%),
+    #05070d;
+  color: #f5e8cf;
+}
+
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(217, 164, 65, 0.35);
+  background:
+    linear-gradient(180deg, rgba(35, 18, 12, 0.9), rgba(15, 11, 10, 0.85)),
+    rgba(8, 8, 10, 0.8);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.hudLeft {
+  display: grid;
+  gap: 2px;
+}
+
+.title {
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f7d89a;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 218, 145, 0.75);
+}
+
+.hudRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.stat {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+}
+
+.statLabel {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 215, 140, 0.6);
+}
+
+.statValue {
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #ffe0ad;
+  text-shadow: 0 2px 8px rgba(255, 100, 60, 0.3);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid rgba(217, 164, 65, 0.45);
+  background: linear-gradient(180deg, rgba(53, 24, 19, 0.85), rgba(31, 18, 16, 0.85));
+  color: #f5d39b;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: rgba(255, 200, 112, 0.65);
+  background: linear-gradient(180deg, rgba(70, 31, 24, 0.92), rgba(41, 21, 18, 0.9));
+}
+
+.btn.primary {
+  border-color: rgba(255, 170, 74, 0.85);
+  background: linear-gradient(180deg, rgba(170, 57, 42, 0.95), rgba(94, 28, 22, 0.9));
+  box-shadow: inset 0 0 18px rgba(255, 132, 83, 0.25), 0 0 18px rgba(166, 52, 37, 0.35);
+}
+
+.stage {
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 5%, rgba(180, 60, 48, 0.16), transparent 48%),
+    linear-gradient(180deg, rgba(5, 6, 10, 0.4), rgba(5, 6, 10, 0.8));
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  mix-blend-mode: soft-light;
+  opacity: 0.2;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(900px 600px at 30% 10%, rgba(230, 81, 59, 0.2), transparent 60%),
+    radial-gradient(900px 600px at 70% 80%, rgba(255, 183, 80, 0.12), transparent 55%),
+    rgba(8, 8, 10, 0.72);
+}
+
+.card {
+  width: min(520px, 96vw);
+  border-radius: 18px;
+  border: 1px solid rgba(245, 187, 99, 0.35);
+  background:
+    linear-gradient(180deg, rgba(39, 19, 17, 0.92), rgba(18, 12, 12, 0.92)),
+    rgba(10, 8, 8, 0.88);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), inset 0 0 40px rgba(255, 112, 59, 0.06);
+}
+
+.cardTitle {
+  padding: 16px 16px 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd79a;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.cardBody {
+  padding: 0 16px 12px;
+  color: rgba(255, 235, 200, 0.88);
+  line-height: 1.45;
+}
+
+.blurb b {
+  color: #ffcf7e;
+}
+
+.controls {
+  margin: 12px 0 8px;
+  padding-left: 18px;
+}
+
+.controls b {
+  color: #ffc669;
+}
+
+.hint {
+  font-size: 12px;
+  color: rgba(255, 220, 170, 0.7);
+}
+
+.cardActions {
+  padding: 14px 16px 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+
